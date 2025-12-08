@@ -104,6 +104,12 @@ client.on('message', async (message) => {
         }, delayMessages);
 
     } else if (userState.get(chatId) === 'rating') {
+        if (text === '0') {
+            userState.delete(chatId);
+        } else if (text === '9') {
+            userState.set(chatId, 'menu');
+        }
+
         return setTimeout(() => {
             client.sendMessage(chatId, MessagesForClient.getRate(text));
         }, delayMessages);
