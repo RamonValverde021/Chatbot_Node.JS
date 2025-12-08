@@ -71,7 +71,7 @@ client.on('message', async (message) => {
     if (text === 'menu' || !userState.has(chatId)) { // Se o usuário digitar "menu" ou se não houver um estado definido para ele, inicia o fluxo do menu.
         userState.set(chatId, 'menu');               // Define o estado do usuário como 'menu'
         return setTimeout(() => {
-            client.sendMessage(chatId, MessagesForClient.getMessage(10, clientName)); // Envia a mensagem do menu principal (índice 10 do arquivo messages.js)
+            client.sendMessage(chatId, MessagesForClient.getMessage('menu', '10', clientName)); // Envia a mensagem do menu principal (índice 10 do arquivo messages.js)
         }, delayMessages);
     }
 
@@ -86,7 +86,7 @@ client.on('message', async (message) => {
         // Envia a resposta correspondente à opção digitada pelo usuário.
         // O 'body' (que é o número da opção) é usado como chave para buscar a mensagem.
         return setTimeout(() => {
-            client.sendMessage(chatId, MessagesForClient.getMessage(text, null));
+            client.sendMessage(chatId, MessagesForClient.getMessage('menu', text, null));
         }, delayMessages);
 
     } else if (userState.get(chatId) === 'services') {
@@ -100,7 +100,7 @@ client.on('message', async (message) => {
         }
 
         return setTimeout(() => {
-            client.sendMessage(chatId, MessagesForClient.getServices(text));
+            client.sendMessage(chatId, MessagesForClient.getMessage('services', text, null));
         }, delayMessages);
 
     } else if (userState.get(chatId) === 'rating') {
@@ -111,7 +111,7 @@ client.on('message', async (message) => {
         }
 
         return setTimeout(() => {
-            client.sendMessage(chatId, MessagesForClient.getRate(text));
+            client.sendMessage(chatId, MessagesForClient.getMessage('rating', text, null));
         }, delayMessages);
     }
 });
@@ -124,7 +124,7 @@ client.on('message_create', async (message) => {          // Usado aqui para cap
     // Verifica se a mensagem foi enviada por você ('fromMe') e se o texto é o comando para encerrar o atendimento
     if (message.fromMe && text === 'encerrar atendimento') {
         try {
-            await client.sendMessage(chatId, MessagesForClient.getMessage(8, null)); // Envia a mensagem avisando que o bot foi reativado
+            await client.sendMessage(chatId, MessagesForClient.getMessage('menu', '8', null)); // Envia a mensagem avisando que o bot foi reativado
             await sleep(delayMessages);                                              // Espera o tempo de delay definido
             userState.delete(chatId);                                                // Remove o estado do cliente (destinatário da mensagem)
         } catch (err) {
